@@ -20,7 +20,8 @@ import { notificarPorPagar } from './_lib/notificar-venta.js';
  * devuelve el link.
  */
 
-const PRODUCTOS_PERMITIDOS = ['club', 'red'];
+// El Club dejó de cobrarse el 16/11/2026 (pasó a ser la Comunidad Sustento).
+const PRODUCTOS_PERMITIDOS = ['red'];
 
 const ALLOWED_ORIGINS = [
   'https://www.haceloconsustento.com',

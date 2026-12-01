@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidad Sustento | Guido Sustento</title>
+<meta name="description" content="Un grupo de WhatsApp más cercano, para quienes quieren aprender en serio y hacer las cosas con sustento.">
+<meta name="robots" content="noindex">
+<!-- Vista previa al compartir el link (Instagram, WhatsApp, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haceloconsustento.com/comunidad/">
+<meta property="og:title" content="Comunidad Sustento | Guido Sustento">
+<meta property="og:description" content="Un grupo de WhatsApp más cercano, para quienes quieren aprender en serio. Receta nueva todos los lunes y un seminario en vivo por mes.">
+<meta property="og:image" content="https://haceloconsustento.com/og-image.jpg">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1e6f1d">
+
+<!--
+  Página puente de la Comunidad Sustento (01/12/2026).
+  Todo link a la comunidad (web, quiz, mails, historias, canal) apunta acá y
+  no directo a WhatsApp, porque WhatsApp no mide nada: esta página deja la
+  visita en Vercel, Clarity y, si la persona aceptó cookies, en GA (evento
+  comunidad_entrada, con el utm de origen). Después redirige sola al grupo.
+  Si el link del grupo cambia, se cambia solo en GRUPO, abajo.
+-->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z8ypc6axvc");</script>
+<script src="/origen.js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.GA_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-XWB479SER1';
+</script>
+<script defer src="/cookies.js"></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #f5eee0; color: #1f2a1d; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+  main { max-width: 440px; padding: 32px 24px; text-align: center; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin: 0 0 12px; color: #0f3a0e; }
+  p { font-size: 1.0625rem; line-height: 1.6; margin: 0 0 24px; }
+  a.btn { display: inline-block; background: #1e6f1d; color: #fff; text-decoration: none; font-weight: 600;
+    padding: 14px 28px; border-radius: 999px; }
+  a.btn:hover { background: #0f3a0e; }
+  a.btn:focus-visible { outline: 2px solid #c47b3a; outline-offset: 3px; }
+  small { display: block; margin-top: 18px; font-size: 0.875rem; color: #55574f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Comunidad Sustento 🌱</h1>
+  <p>Te llevo al grupo de WhatsApp. Si no se abre solo, tocá el botón.</p>
+  <a class="btn" id="ir" href="https://chat.whatsapp.com/GY0xK2V54IECl5ODz5DrGz">Entrar al grupo</a>
+  <small>Al entrar, los demás miembros ven tu número.</small>
+</main>
+<script>
+(function () {
+  'use strict';
+  var GRUPO = 'https://chat.whatsapp.com/GY0xK2V54IECl5ODz5DrGz';
+  var fuente = (window.origenSustento && window.origenSustento.source) || 'directo';
+  var ido = false;
+  function ir() { if (ido) return; ido = true; location.href = GRUPO; }
+
+  try { window.va('event', { name: 'comunidad_entrada', data: { fuente: fuente } }); } catch (e) {}
+
+  // A GA solo llega si la persona ya había aceptado cookies: cookies.js
+  // carga gtag.js en ese caso, y si no, este evento queda en la cola sin salir.
+  gtag('event', 'comunidad_entrada', { fuente: fuente, transport_type: 'beacon' });
+
+  // Margen para que Vercel, Clarity y GA registren la visita antes de salir.
+  setTimeout(ir, 1500);
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ const PLAZO_CAMBIO_HS = 12;
 const MARGEN_PROGRAMAR_MS = 5 * MIN_MS;
 
 export const ORIGENES = [
-  'Club Sustento', 'VBalance', 'La Cucha', 'Instagram', 'TikTok', 'Newsletter',
+  'Comunidad Sustento', 'VBalance', 'La Cucha', 'Instagram', 'TikTok', 'Newsletter',
   'Nutrición Sin Humo', 'Me lo recomendó alguien'
 ];
 const ALIMENTACIONES = Object.keys(mails.ALIMENTACION_TEXTO);
