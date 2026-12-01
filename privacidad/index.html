@@ -16,6 +16,17 @@
 <link rel="stylesheet" href="/blog/style.css">
 <!-- Recuerda de dónde vino la visita aunque pase por varias páginas. -->
 <script src="/origen.js"></script>
+<!-- Google Analytics 4 (G-XWB479SER1). Arranca con el consentimiento en
+     "denied": gtag.js se descarga recién cuando la persona acepta el aviso
+     de cookies. Ver cookies.js y CLAUDE.md, sección "Medición". -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.GA_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-XWB479SER1';
+</script>
+<script defer src="/cookies.js"></script>
+<style>.ck-cambiar{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}</style>
 </head>
 <body>
 
@@ -33,7 +44,7 @@
 <div class="wrap">
   <article>
     <h1>Cómo cuido tus datos</h1>
-    <p><em>Última actualización: 5 de noviembre de 2026</em></p>
+    <p><em>Última actualización: 1 de diciembre de 2026</em></p>
 
     <p>Si dejaste tu mail en esta web o compraste algo, acá te cuento qué guardo, para qué y cómo pedirme que lo borre. Sin vueltas.</p>
 
@@ -57,7 +68,15 @@
     <p>No vendo, no alquilo y no le paso tus datos a nadie para que te escriba.</p>
 
     <h2>Dónde están</h2>
-    <p>Tu mail y tus respuestas se guardan en Supabase, y los mails salen por Resend. Son servicios que pueden tener sus servidores fuera de Argentina. Para medir visitas uso la analítica de Vercel, que no usa cookies ni te identifica. Para entender cómo se usa la página (dónde se toca, hasta dónde se baja) uso Microsoft Clarity, que sí usa cookies y graba los recorridos de forma anónima: no guarda tu nombre y oculta lo que escribís en los formularios. Podés bloquearlo con cualquier bloqueador de publicidad o desde la <a href="https://privacy.microsoft.com/es-es/privacystatement">política de privacidad de Microsoft</a>.</p>
+    <p>Tu mail y tus respuestas se guardan en Supabase, y los mails salen por Resend. Son servicios que pueden tener sus servidores fuera de Argentina.</p>
+
+    <h2 id="cookies">Cómo mido las visitas (y las cookies)</h2>
+    <ul>
+      <li><strong>Analítica de Vercel:</strong> cuenta visitas sin cookies y sin identificarte.</li>
+      <li><strong>Google Analytics:</strong> me dice cuántas personas entran, desde dónde llegan (por ejemplo, un anuncio o una historia de Instagram) y si reservan una llamada. Usa cookies, así que <strong>solo se activa si tocás "Aceptar"</strong> en el aviso de cookies. No uso tu nombre ni tu mail, y no lo uso para publicidad. Google procesa esos datos según su <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.</li>
+      <li><strong>Microsoft Clarity:</strong> me muestra cómo se usa la página (dónde se toca, hasta dónde se baja). Usa cookies y graba los recorridos de forma anónima: no guarda tu nombre y oculta lo que escribís en los formularios. Más info en la <a href="https://privacy.microsoft.com/es-es/privacystatement">política de privacidad de Microsoft</a>.</li>
+    </ul>
+    <p>Podés bloquear todo esto con cualquier bloqueador de publicidad. Y si cambiaste de idea sobre Google Analytics: <button type="button" class="ck-cambiar" onclick="window.cookiesSustento &amp;&amp; window.cookiesSustento.abrir()">cambiar mi elección de cookies</button>.</p>
 
     <h2>Cómo darte de baja o pedir que los borre</h2>
     <ul>

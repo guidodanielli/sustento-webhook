@@ -12,8 +12,12 @@
   // ---------- Analytics ----------
   // window.va lo define el stub del <head>. Un bloqueador de publicidad puede
   // frenarlo: esto nunca debe romper la página.
+  // También van a Google Analytics (cookies.js). Sin consentimiento quedan en
+  // la cola de gtag y no salen; agenda_reserva_ok es la reserva confirmada.
   function track(name, data) {
     try { if (window.va) window.va('event', data ? { name: name, data: data } : { name: name }); }
+    catch (e) {}
+    try { if (window.gtag) window.gtag('event', name, data || {}); }
     catch (e) {}
   }
 
