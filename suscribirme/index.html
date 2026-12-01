@@ -85,7 +85,6 @@
   <section id="elegir" class="ag-card" hidden>
     <h2 class="ag-paso-titulo">¿A qué te querés sumar?</h2>
     <div class="sus-elegir">
-      <a class="btn-secondary" href="?plan=club">Club Sustento</a>
       <a class="btn-secondary" href="?plan=red">Red Sustento</a>
     </div>
   </section>
@@ -144,26 +143,16 @@
 (function () {
   'use strict';
 
-  // Lo que cambia entre el Club y la Red. Los precios tienen que coincidir con
+  // El Club dejó de cobrarse (16/11/2026) y pasó a ser la Comunidad Sustento,
+  // que es abierta: quien llegue con ?plan=club va a la sección de la home.
+  if (new URLSearchParams(location.search).get('plan') === 'club') {
+    location.replace('/#comunidad');
+    return;
+  }
+
+  // Lo que cambia entre los planes. Los precios tienen que coincidir con
   // los planes de Mercado Pago y con api/_lib/products.js.
   var PLANES = {
-    club: {
-      titulo: 'Sumate al <em>Club Sustento.</em>',
-      sub: 'Recetas nuevas todas las semanas y un seminario en vivo por mes.',
-      nombre: 'Club Sustento',
-      precio: '$15.000 <small>por mes</small>',
-      incluye: ['Recetas nuevas todas las semanas', 'Un seminario en vivo por mes para profundizar', 'Comunidad y acompañamiento continuo', 'Cancelás cuando quieras'],
-      espacio: 'al espacio del Club',
-      pasos: [
-        'Pagás en Mercado Pago con tu cuenta o tu tarjeta. Se cobra solo cada mes.',
-        'Te llega un mail de bienvenida.',
-        'Te escribo por WhatsApp y te sumo al espacio del Club. No hace falta que me mandes el comprobante.'
-      ],
-      dolares: '¿Pagás desde otro país? <a href="https://whop.com/checkout/plan_5cUpzEWpFAjF7" data-cta="usd">Suscribite en dólares (USD 10/mes)</a>.',
-      volver: '/#club',
-      // Solo para cuando la web no responde: que igual pueda pagar.
-      checkout: 'https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=99ec2d10aa5b43ea8850df0cef6624a7'
-    },
     red: {
       titulo: 'Sumate a <em>Red Sustento.</em>',
       sub: 'Encuentros cada 15 días para profesionales de la salud, por Google Meet.',

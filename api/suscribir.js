@@ -89,12 +89,10 @@ const BAJA_URL = 'https://sustento-webhook.vercel.app/api/baja';
 const AGENDA = 'https://haceloconsustento.com/agenda/?utm_source=mail&utm_medium=email&utm_campaign=metodo&utm_content=bienvenida-metodo';
 const WHATSAPP = 'https://wa.me/541171417177?text=Hola%20Guido%2C%20quiero%20unirme%20a%20Red%20Sustento';
 
-// Las dos formas de suscribirse al Club. Son suscripciones mensuales reales.
-// Whop da el acceso automático; en pesos el ingreso es manual, pero desde el
-// 05/11/2026 pasa por /suscribirme/, que guarda el WhatsApp antes de abrir
-// MercadoPago: ya no hay que pedir el comprobante.
-const WHOP_CLUB = 'https://whop.com/checkout/plan_5cUpzEWpFAjF7';
-const PESOS_CLUB = `${SITIO}/suscribirme/?plan=club&utm_source=mail`;
+// El Club pasó a ser la Comunidad Sustento (01/12/2026): grupo de WhatsApp
+// abierto, sin cobro. El link pasa por /comunidad/ para que la visita quede
+// medida antes de salir a WhatsApp.
+const COMUNIDAD = `${SITIO}/comunidad/?utm_source=mail&utm_medium=email&utm_campaign=comunidad&utm_content=bienvenida-quiz`;
 
 // El Mini Recetario es lo que la persona recibe a cambio del mail, así que va en
 // las cinco variantes y va primero: el quiz lo promete, el mail lo entrega. Vive
@@ -153,19 +151,15 @@ function barreraValida(b) {
 // del pie manda formulario-web. Si mañana aparece otro source, cae en general.
 const VARIANTES = {
   club: {
-    subject: 'Te cuento cómo es el Club 🌱',
+    subject: 'Te paso el link de la comunidad 🌱',
     parrafos: [
       'Buenas buenas!! Soy Guido, nutricionista y cocinero.',
-      'Hiciste el quiz y el resultado te llevó al Club Sustento, así que te cuento en dos líneas qué es.',
-      'Es un espacio para aprender de forma continua: todas las semanas hay recetas nuevas con plantas, una vez al mes hay un seminario en vivo sobre un tema puntual, y te queda un entregable para que no sea solo un rato de charla.',
-      'Si querés sumarte, elegí la moneda que te convenga. Es la misma membresía mensual en los dos casos y la cancelás cuando quieras.'
+      'Hiciste el quiz y te dio que lo tuyo es la Comunidad Sustento, así que te paso el link. Es un grupo de WhatsApp más cercano, para quienes quieren aprender en serio: todos los lunes subo una receta nueva y una vez por mes hacemos un seminario en vivo.'
     ],
     ctas: [
-      { texto: 'Suscribirme por USD 10/mes 🌿', url: WHOP_CLUB },
-      { texto: 'Suscribirme por $15.000 ARS/mes 🇦🇷', url: PESOS_CLUB }
+      { texto: 'Sumarme a la comunidad 🌿', url: COMUNIDAD }
     ],
-    nota: `<strong>Si pagás en pesos:</strong> antes de pagar me dejás tu WhatsApp y te sumo yo a la comunidad, sin mandar comprobante. Por Whop entrás en el momento.`,
-    cierre: ['Y si probás alguna de las recetas o te queda una duda antes de pagar, respondé este mail. Lo leo yo.']
+    cierre: ['Y si probás alguna receta o te queda una duda, respondé este mail. Lo leo yo.']
   },
   metodo: {
     subject: 'Te cuento cómo es el Método 🌱',

@@ -100,50 +100,6 @@
         "serviceType": "Nutrición y hábitos alimentarios"
       },
       {
-        "@type": "Product",
-        "name": "Club Sustento",
-        "description": "Suscripción mensual con recetas nuevas todas las semanas, un seminario en vivo por mes, comunidad y acompañamiento continuo.",
-        "image": "https://haceloconsustento.com/og-image.jpg",
-        "category": "Suscripción",
-        "brand": {
-          "@type": "Brand",
-          "name": "Hacelo con Sustento"
-        },
-        "url": "https://haceloconsustento.com/#club",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "15000",
-            "priceCurrency": "ARS",
-            "availability": "https://schema.org/InStock",
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": [
-                "AR",
-                "US"
-              ],
-              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
-            },
-            "url": "https://haceloconsustento.com/#club"
-          },
-          {
-            "@type": "Offer",
-            "price": "10",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "hasMerchantReturnPolicy": {
-              "@type": "MerchantReturnPolicy",
-              "applicableCountry": [
-                "AR",
-                "US"
-              ],
-              "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
-            },
-            "url": "https://haceloconsustento.com/#club"
-          }
-        ]
-      },
-      {
         "@type": "Service",
         "@id": "https://haceloconsustento.com/red/#red",
         "name": "Red Sustento",
@@ -1147,7 +1103,7 @@
     <li><a href="#testimonios">Testimonios</a></li>
     <li><a href="#sobre">Sobre mí</a></li>
     <li><a href="#faq">Preguntas</a></li>
-    <li><a href="#club">Club</a></li>
+    <li><a href="#comunidad">Comunidad</a></li>
     <li><a href="/blog/">Blog</a></li>
     <li class="nav-wa"><a href="https://wa.me/541171417177" target="_blank" rel="noopener">WhatsApp</a></li>
     <li><a href="/agenda/" data-cta="menu" class="nav-cta">Reservar llamada</a></li>
@@ -1808,7 +1764,7 @@
   <div class="reveal">
     <p class="seccion-eyebrow">¿Todavía no es tu momento?</p>
     <h2 class="seccion-titulo">Está bien. <em>Empezá por algo más chico.</em></h2>
-    <p>Llevate el Mini Recetario gratis y, si querés seguir aprendiendo de a poco, sumate al Club.</p>
+    <p>Llevate el Mini Recetario gratis y, si querés seguir aprendiendo de a poco, sumate a la <a href="#comunidad">Comunidad Sustento</a>.</p>
     <p class="todavia-lecturas">O arrancá leyendo: <a href="/blog/como-empezar-alimentacion-con-plantas/">cómo empezar a comer a base de plantas</a> y <a href="/blog/plantas-vs-dietas-restrictivas/">por qué comer a base de plantas no es hacer dieta</a>.</p>
   </div>
 </section>
@@ -1931,9 +1887,9 @@
 
     const RESULTS = {
       club: {
-        emoji: '🌿', title: 'Tu lugar es el Club Sustento',
-        text: 'Necesitás recetas nuevas y acompañamiento para sostener los cambios mes a mes. El Club te da exactamente eso: comunidad, recetas y seminarios en formato largo.',
-        cta: 'Conocer el Club', target: '#club', source: 'quiz-club'
+        emoji: '🌿', title: 'Tu lugar es la Comunidad Sustento',
+        text: 'Si te quedás sin ideas de qué cocinar y querés ir en serio, en la comunidad hay una receta nueva todos los lunes y un seminario en vivo por mes. Es un grupo de WhatsApp más cercano y entrás con un click.',
+        cta: 'Sumarme a la comunidad', target: '/comunidad/?utm_source=quiz&utm_medium=web', source: 'quiz-club'
       },
       metodo: {
         emoji: '🌱', title: 'Te recomiendo el Método Sustento 1:1',
@@ -2009,7 +1965,7 @@
 
     // Paso 2 — obstáculo (solo camino A). Las opciones salen de lo que más
     // contestan los seguidores en el regalo (15/10/2026: proteína 34%, ideas
-    // 31%). Al Club va solo quien busca recetas; el resto, a la llamada.
+    // 31%). A la Comunidad va solo quien busca recetas; el resto, a la llamada.
     function renderQ2() {
       setStage(
         '<h3>¿Cuál es tu mayor obstáculo hoy?</h3>' +
@@ -2306,58 +2262,29 @@
   @media (max-width: 600px) { .club-card { padding: 28px 22px; } }
 </style>
 
-<section class="club" id="club">
+<span id="club" aria-hidden="true"></span>
+<section class="club" id="comunidad">
   <div class="club-header reveal">
-    <p class="eyebrow">Membresía mensual</p>
-    <span class="club-recurrente">🔁 Suscripción recurrente</span>
-    <h2><em>Club</em> Sustento</h2>
-    <p>Un espacio de suscripción mensual con recetas nuevas y seminarios en formato largo. Para seguir aprendiendo a cocinar rico, comer con placer y sostener los cambios en el tiempo.</p>
+    <p class="eyebrow">Comunidad abierta</p>
+    <h2><em>Comunidad</em> Sustento</h2>
+    <p>Un grupo de WhatsApp más cercano, para quienes quieren aprender en serio y hacer las cosas con sustento. Es donde más estoy.</p>
   </div>
   <div class="club-card reveal">
-    <!-- Banner de urgencia — Guido actualiza el número de miembros manualmente -->
-    <div class="club-urgencia">
-      Precio especial para los primeros 30 miembros — ya van <strong id="club-miembros">12</strong>.
-    </div>
-    <div class="club-precios">
-      <div class="club-precio-row destacado">
-        <span class="label">Suscripción mensual</span>
-        <span class="valor">USD $10/mes<small>o $15.000 ARS/mes</small></span>
-      </div>
-    </div>
     <ul class="club-lista">
-      <li>Recetas nuevas todas las semanas</li>
-      <li>Un seminario en vivo por mes para profundizar</li>
-      <li>Comunidad y acompañamiento continuo</li>
-      <li>Cancelás cuando quieras</li>
+      <li>Una receta nueva todos los lunes</li>
+      <li>Un seminario en vivo por mes, para profundizar</li>
+      <li>Charla y preguntas con otros que van en la misma</li>
     </ul>
-    <!-- Las dos opciones son suscripciones mensuales reales, no pagos únicos.
-         Whop manda solo la invitación a la comunidad. En pesos se pasa primero
-         por /suscribirme/, que guarda el WhatsApp y le avisa a Guido antes de
-         abrir el plan de MercadoPago: así nadie tiene que mandar el comprobante
-         (desde el 05/11/2026). -->
+    <!-- El botón pasa por /comunidad/ (y no directo a WhatsApp) para que la
+         visita quede medida en Vercel, Clarity y GA antes de salir del sitio. -->
     <div class="club-btns">
-      <a class="btn-primary" href="https://whop.com/checkout/plan_5cUpzEWpFAjF7" target="_blank" rel="noopener">Suscribirme por <span class="sin-corte">USD 10/mes 🌿</span></a>
-      <a class="btn-secondary" href="/suscribirme/?plan=club&amp;utm_source=landing">Suscribirme por <span class="sin-corte">$15.000 ARS/mes 🇦🇷</span></a>
+      <a class="btn-primary" href="/comunidad/?utm_source=landing&amp;utm_medium=web" data-cta="comunidad">Sumarme a la comunidad 🌿</a>
     </div>
     <p class="club-ayuda">
-      Las dos son la misma membresía mensual y la cancelás cuando quieras. Elegí la moneda que te convenga.<br>
-      <strong>Si pagás en pesos:</strong> dejás tu WhatsApp antes de pagar y te sumo yo a la comunidad. No hace falta mandar el comprobante.
+      Es un grupo de WhatsApp: al entrar, los demás miembros ven tu número.
     </p>
   </div>
 </section>
-
-<script>
-  // Banner de urgencia del Club: traer el número real de miembros desde Supabase.
-  // Si falla, queda el número hardcodeado en el HTML.
-  (function () {
-    const el = document.getElementById('club-miembros');
-    if (!el) return;
-    fetch('https://sustento-webhook.vercel.app/api/club-miembros')
-      .then(r => r.json())
-      .then(d => { if (d && typeof d.count === 'number') el.textContent = d.count; })
-      .catch(() => {});
-  })();
-</script>
 
 <style>
   /* ===== CAPA DE DISEÑO (14/10/2026) =====
@@ -2885,7 +2812,7 @@
     <ul>
       <li><a href="#metodo">Método Sustento · 90 días</a></li>
       <li><a href="#quiz">Mini Recetario gratis</a></li>
-      <li><a href="#club">Club Sustento</a></li>
+      <li><a href="#comunidad">Comunidad Sustento</a></li>
       <li><a href="/red/">Red Sustento (profesionales)</a></li>
       <li><a href="/blog/">Blog</a></li>
     </ul>
@@ -2979,11 +2906,6 @@
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
     if (!isOpen) item.classList.add('open');
   }
-
-  // CLUB SUSTENTO
-  // Los dos links de suscripción (Whop en USD y MercadoPago en ARS) están
-  // directo en el HTML de la sección #club, no acá. Ya no pasa por pagarConMP:
-  // eso generaba un pago ÚNICO y el Club es una suscripción.
 
 
   // TESTIMONIOS SLIDER
