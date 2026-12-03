@@ -26,7 +26,7 @@ const MARGEN_PROGRAMAR_MS = 5 * MIN_MS;
 
 export const ORIGENES = [
   'Comunidad Sustento', 'VBalance', 'La Cucha', 'Instagram', 'TikTok', 'Newsletter',
-  'Nutrición Sin Humo', 'Me lo recomendó alguien'
+  'Nutrición Sin Humo', 'Google', 'Me lo recomendó alguien'
 ];
 const ALIMENTACIONES = Object.keys(mails.ALIMENTACION_TEXTO);
 const COMPROMISOS = Object.keys(mails.COMPROMISO_TEXTO);
