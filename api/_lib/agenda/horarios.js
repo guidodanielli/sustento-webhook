@@ -27,6 +27,16 @@ const FRANJAS = {
   4: [['09:00', '13:00'], ['17:30', '20:00']]  // jueves
 };
 
+// Días sueltos fuera de la semana normal (fecha de Buenos Aires -> franjas).
+// Reemplazan a FRANJAS ese día. Para cerrar un día entero no se toca esto:
+// alcanza con un evento ocupado en el calendario.
+// 18 y 21/12/2026: para que quien sale del workshop del jueves 17 no tenga que
+// esperar al martes 22. Se pueden borrar después de esas fechas.
+const DIAS_EXTRA = {
+  '2026-12-18': [['11:00', '17:00']],                    // viernes post workshop
+  '2026-12-21': [['09:00', '13:00'], ['17:30', '20:00']] // lunes
+};
+
 function aMinutos(hhmm) {
   const [h, m] = hhmm.split(':').map(Number);
   return h * 60 + m;
@@ -64,7 +74,7 @@ export function generarTurnos(ahora) {
   for (let i = 0; i <= MAX_DIAS + 2; i++) {
     const dia = new Date(base + i * 24 * 3600 * 1000);
     const ymd = dia.toISOString().slice(0, 10);
-    const franjas = FRANJAS[dia.getUTCDay()];
+    const franjas = DIAS_EXTRA[ymd] || FRANJAS[dia.getUTCDay()];
     if (!franjas) continue;
 
     for (const [ini, fin] of franjas) {
