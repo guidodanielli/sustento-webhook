@@ -34,7 +34,9 @@ const FRANJAS = {
 // esperar al martes 22. Se pueden borrar después de esas fechas.
 const DIAS_EXTRA = {
   '2026-12-18': [['11:00', '17:00']],                    // viernes post workshop
-  '2026-12-21': [['09:00', '13:00'], ['17:30', '20:00']] // lunes
+  '2026-12-21': [['09:00', '13:00'], ['17:30', '20:00']], // lunes
+  // 28/12: último lunes del año, para las llamadas que entren antes de enero.
+  '2026-12-28': [['09:00', '13:00'], ['17:30', '20:00']]  // lunes
 };
 
 function aMinutos(hhmm) {
