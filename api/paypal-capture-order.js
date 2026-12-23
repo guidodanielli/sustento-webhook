@@ -3,6 +3,7 @@ import { PRODUCTS } from './_lib/products.js';
 import { notificarVenta } from './_lib/notificar-venta.js';
 import { registrarCompra } from './_lib/registrar-compra.js';
 import { linkDeDescarga, HORAS_DE_VIDA } from './_lib/entrega.js';
+import { linkDeEscucha, mailDeEntrega, programarMailDelMetodo } from './_lib/energia.js';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -102,7 +103,7 @@ export default async function handler(req, res) {
   const { orderID, productId = 'recetario' } = req.body || {};
   if (!orderID) return res.status(400).json({ error: 'No orderID' });
 
-  const product = PRODUCTS[productId] || PRODUCTS['recetario'];
+  let product = PRODUCTS[productId] || PRODUCTS['recetario'];
 
   try {
     const token = await getPayPalToken();
@@ -121,6 +122,10 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Pago no completado', status: capture.status });
     }
 
+    // Manda el producto con el que se creó la orden, no el que dice el
+    // navegador: si no, se podría pagar el más barato y pedir el más caro.
+    product = PRODUCTS[capture.purchase_units?.[0]?.reference_id] || product;
+
     const payer = capture.payer;
     const buyerEmail = payer?.email_address;
     const buyerName = payer?.name?.given_name;
@@ -129,7 +134,7 @@ export default async function handler(req, res) {
 
     // Se registra antes de entregar. Si el pago ya estaba, es una captura
     // repetida: no se reenvia el link ni se avisa de nuevo.
-    const { esNueva } = await registrarCompra({
+    const { esNueva, id: compraId } = await registrarCompra({
       productId: product.id,
       productName: product.name,
       buyerEmail,
@@ -143,6 +148,33 @@ export default async function handler(req, res) {
     if (!esNueva) {
       console.log('PayPal: orden ya procesada, no se reenvia. id:', orderID);
       return res.status(200).json({ success: true, duplicado: true });
+    }
+
+    // La audioguía: enlace personal a la página de escucha, sin vencimiento.
+    if (product.escucha) {
+      const enlace = compraId ? linkDeEscucha(compraId) : null;
+      let entregaFallida = !enlace;
+      if (enlace) {
+        try {
+          const { error } = await resend.emails.send({
+            from: `Guido Sustento <${process.env.RESEND_FROM_EMAIL}>`,
+            reply_to: 'guidosustento.nutri@gmail.com',
+            to: buyerEmail,
+            ...mailDeEntrega({ buyerName, link: enlace })
+          });
+          if (error) throw new Error(JSON.stringify(error));
+        } catch (err) {
+          entregaFallida = true;
+          console.error('No salió el mail al comprador. orden:', orderID, err);
+        }
+      }
+      if (!entregaFallida) await programarMailDelMetodo({ buyerEmail, buyerName });
+      await notificarVenta({
+        product, buyerEmail, buyerName, amount,
+        currency: 'USD', paymentMethod: 'PayPal', paymentId: orderID,
+        entregaFallida, linkEntrega: enlace
+      });
+      return res.status(200).json({ success: true, entregaFallida });
     }
 
     // Se firma con la compra ya confirmada, para que las 24hs del link

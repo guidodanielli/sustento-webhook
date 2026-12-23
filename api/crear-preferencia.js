@@ -25,6 +25,9 @@ export default async function handler(req, res) {
   // este checkout con el pago que MercadoPago notifica después.
   const referencia = construirReferencia(product.id);
 
+  // La landing propia del producto, si tiene. Si no, la home de siempre.
+  const vuelta = product.pagina || 'https://www.haceloconsustento.com';
+
   try {
     const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST',
@@ -44,9 +47,9 @@ export default async function handler(req, res) {
           currency_id: 'ARS'
         }],
         back_urls: {
-          success: 'https://www.haceloconsustento.com?pago=ok',
-          failure: 'https://www.haceloconsustento.com?pago=error',
-          pending: 'https://www.haceloconsustento.com?pago=pendiente'
+          success: `${vuelta}?pago=ok`,
+          failure: `${vuelta}?pago=error`,
+          pending: `${vuelta}?pago=pendiente`
         },
         auto_return: 'approved',
         // Único por transacción, como pide MercadoPago, pero arrancando con el

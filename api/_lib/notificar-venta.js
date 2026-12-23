@@ -67,7 +67,11 @@ function bloqueTexto(pares) {
 export async function notificarVenta({ product, buyerEmail, buyerName, amount, currency, paymentMethod, paymentId, recurrente = false, accesoAutomatico = false, renovacion = false, entregaFallida = false, linkEntrega = null, contacto = null, canal = null }) {
   try {
     const monto = formatearMonto(amount, currency);
-    const esDescargable = Boolean(product.driveUrl);
+    // La audioguía también se entrega sola: el enlace es a la página de escucha.
+    const esDescargable = Boolean(product.driveUrl || product.escucha);
+    const queLink = product.escucha ? 'enlace para escucharla' : 'link de descarga';
+    // Sin enlace, la compra no llegó a registrarse: no hay nada que copiar.
+    const linkManual = linkEntrega || 'no se llegó a crear. Si en un rato no te llega otro aviso de esta misma venta, pedíselo a Claude con el ID de pago';
     const espacio = product.espacio || 'el espacio del Club';
     // El WhatsApp que dejó en /suscribirme/, si se encontró por el mail.
     const whatsapp = contacto?.whatsapp || null;
@@ -86,11 +90,11 @@ export async function notificarVenta({ product, buyerEmail, buyerName, amount, c
            <strong>⚠️ El mail al comprador NO salió.</strong> Pagó y no recibió nada.
          </p>
          <p style="font-size: 0.95rem; line-height: 1.7; color: #444; margin: 0;">
-           Respondé este mail (le llega directo) y mandale ${esDescargable ? `el link de descarga: <a href="${linkEntrega}">${linkEntrega}</a>` : `la bienvenida y el acceso a ${espacio}`}.
+           Respondé este mail (le llega directo) y mandale ${esDescargable ? `el ${queLink}: ${linkEntrega ? `<a href="${linkEntrega}">${linkEntrega}</a>` : linkManual}` : `la bienvenida y el acceso a ${espacio}`}.
          </p>`;
     } else if (esDescargable) {
       queHacer = `<p style="font-size: 0.95rem; line-height: 1.7; color: #444; margin: 0;">
-           El link de descarga ya le salió por mail automáticamente. No tenés que hacer nada.
+           El ${queLink} ya le salió por mail automáticamente. No tenés que hacer nada.
          </p>`;
     } else if (accesoAutomatico) {
       // Whop: da el acceso a la comunidad por su cuenta.
@@ -126,7 +130,7 @@ export async function notificarVenta({ product, buyerEmail, buyerName, amount, c
         : `${renovacion ? 'Renovación' : 'Venta'}: ${product.name} · ${monto} 🌱`,
       text: [
         entregaFallida
-          ? `ATENCIÓN: el mail al comprador NO salió. Pagó y no recibió nada. Respondé este mail y mandale ${esDescargable ? `el link de descarga: ${linkEntrega}` : `la bienvenida y el acceso a ${espacio}`}.`
+          ? `ATENCIÓN: el mail al comprador NO salió. Pagó y no recibió nada. Respondé este mail y mandale ${esDescargable ? `el ${queLink}: ${linkManual}` : `la bienvenida y el acceso a ${espacio}`}.`
           : null,
         renovacion ? 'Se renovó una suscripción.' : 'Entró una venta.',
         bloqueTexto([
@@ -142,7 +146,7 @@ export async function notificarVenta({ product, buyerEmail, buyerName, amount, c
         entregaFallida
           ? null
           : esDescargable
-            ? 'El link de descarga ya le salió por mail. No tenés que hacer nada.'
+            ? `El ${queLink} ya le salió por mail. No tenés que hacer nada.`
             : (accesoAutomatico
                 ? 'Whop ya le dio el acceso. No tenés que hacer nada.'
                 : `Te toca sumarlo a ${espacio} a mano.`),

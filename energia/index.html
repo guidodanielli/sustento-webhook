@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energizate con Sustento: audioguía para recuperar tu energía | Guido Sustento</title>
+<meta name="description" content="7 audios cortos y un tracker de 28 días para entender qué te da energía y qué te la saca. Con Guido Sustento, nutricionista (M.N. 12964).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://haceloconsustento.com/energia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haceloconsustento.com/energia/">
+<meta property="og:title" content="Energizate con Sustento">
+<meta property="og:description" content="7 audios cortos y un tracker de 28 días para entender qué te da energía y qué te la saca.">
+<meta property="og:image" content="https://haceloconsustento.com/img/guido-sustento-retrato.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3a0e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* Landing propia, sin menú a otros productos: se manda sola (22/12/2026). */
+  :root { --verde:#1e6f1d; --claro:#2a8f29; --oscuro:#0f3a0e; --crema:#f5eee0; --crema2:#ede3ce; --cobre:#c47b3a; --luz:#9fd49e; }
+  * { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+  [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--crema); color:#111; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img { max-width:100%; display:block; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--cobre); outline-offset:3px; }
+  h1, h2 { font-family:'Playfair Display',serif; font-weight:700; line-height:1.1; font-variant-numeric:lining-nums; }
+  h1 em, h2 em { font-weight:400; }
+  .in { max-width:1080px; margin:0 auto; }
+  section { padding:clamp(56px,8vw,92px) max(6vw,20px); }
+  h2 { font-size:clamp(1.8rem,4vw,2.5rem); color:var(--oscuro); margin-bottom:16px; }
+  h2 em { color:var(--verde); }
+  .baj { max-width:620px; font-size:1.06rem; color:#444; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:14px 34px; border:0; border-radius:100px; background:var(--verde); color:#fff; font:600 1rem 'DM Sans',sans-serif; text-decoration:none; cursor:pointer; }
+  .btn:hover { background:var(--claro); }
+  .btn[disabled] { opacity:.65; cursor:wait; }
+
+  .hero { background:var(--oscuro); color:var(--crema); padding-top:28px; padding-bottom:0; }
+  .marca { font-weight:600; font-size:.95rem; opacity:.85; }
+  .hero .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:44px 0 56px; }
+  h1 { font-size:clamp(2.6rem,7vw,4.6rem); }
+  h1 em { color:var(--luz); display:block; }
+  .hero .lead { font-size:1.16rem; margin:20px 0 28px; max-width:520px; color:rgba(245,238,224,.9); }
+  .hero .btn { background:var(--crema); color:var(--oscuro); }
+  .hero .btn:hover { background:#fff; }
+  .hero small { display:block; margin-top:14px; font-size:.92rem; color:rgba(245,238,224,.8); }
+  /* La energía de una semana, del 1 al 5, como en el tracker */
+  .semana { background:var(--crema); color:#111; border-radius:20px; padding:24px 24px 20px; }
+  .semana p { font-weight:600; color:var(--oscuro); }
+  .barras { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:190px; margin:18px 0 8px; }
+  .barras span { border-radius:7px 7px 3px 3px; background:var(--cobre); }
+  .barras .m { background:#d9b85a; } .barras .a { background:var(--claro); }
+  .dias { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; text-align:center; font-size:.85rem; color:#555; }
+  .semana small { color:#555; margin-top:14px; font-size:.85rem; }
+
+  .senales { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:0 40px; margin-top:30px; }
+  .senales li { padding:18px 0; border-top:1px solid #d3c6a9; font-size:1.05rem; }
+  .cierre { margin-top:28px; font-size:1.12rem; font-weight:600; color:var(--oscuro); max-width:640px; }
+
+  .audios { background:#fff; }
+  .audios ol { list-style:none; margin-top:32px; }
+  .audios li { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:baseline; padding:18px 0; border-top:1px solid var(--crema2); }
+  .audios .n { font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--verde); line-height:1; }
+  .audios h3 { font-size:1.08rem; color:var(--oscuro); }
+  .audios li p { color:#555; font-size:.98rem; }
+  .audios time { font-size:.92rem; color:#5c5c5c; font-variant-numeric:tabular-nums; }
+
+  .tracker { background:var(--crema2); }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .pilares { background:#fff; border-radius:18px; padding:10px 24px; }
+  .pilares div { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid var(--crema2); }
+  .pilares div:last-child { border:0; font-weight:600; }
+  .luces { display:flex; gap:7px; }
+  .luces i { width:18px; height:18px; border-radius:50%; background:#e4ddcd; }
+  .luces .v { background:var(--claro); } .luces .m { background:#d9b85a; } .luces .r { background:#c0532f; }
+
+  .quien { display:grid; grid-template-columns:230px 1fr; gap:44px; align-items:center; }
+  .quien img { border-radius:18px; aspect-ratio:4/5; object-fit:cover; width:100%; }
+  .quien p { color:#444; margin-bottom:12px; max-width:620px; }
+
+  .comprar { background:var(--oscuro); color:var(--crema); }
+  .comprar h2 { color:var(--crema); } .comprar h2 em { color:var(--luz); }
+  .comprar .baj { color:rgba(245,238,224,.86); }
+  .planes { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:34px; }
+  .plan { background:var(--crema); color:#111; border-radius:20px; padding:30px; display:flex; flex-direction:column; }
+  .plan h3 { font-size:1rem; color:#5a3512; }
+  .precio { font-variant-numeric:lining-nums; font-family:'Playfair Display',serif; font-size:2.6rem; color:var(--oscuro); line-height:1.15; }
+  .plan p.det { flex:1; color:#4c4c4c; margin:8px 0 22px; }
+  .plan .btn { width:100%; }
+  .aviso { margin-top:12px; color:#8a2f14; font-weight:600; font-size:.95rem; }
+  .pago-seguro { margin-top:22px; font-size:.95rem; color:rgba(245,238,224,.82); }
+
+  details { border-bottom:1px solid #d3c6a9; padding:18px 0; max-width:760px; }
+  summary { cursor:pointer; font-weight:600; font-size:1.05rem; color:var(--oscuro); list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; font-size:1.4rem; line-height:1.1; color:var(--verde); }
+  details[open] summary::after { content:'–'; }
+  details p { margin-top:10px; color:#4c4c4c; }
+
+  .resultado { min-height:78vh; display:grid; align-content:center; background:var(--oscuro); color:var(--crema); }
+  .resultado h1 { font-size:clamp(2.2rem,6vw,3.6rem); margin-bottom:18px; }
+  .resultado p { max-width:560px; font-size:1.1rem; margin-bottom:14px; }
+  .resultado a:not(.btn) { color:var(--luz); }
+  .resultado .btn { background:var(--crema); color:var(--oscuro); margin-top:10px; }
+
+  footer { background:#111; color:rgba(255,255,255,.75); padding:34px 20px; text-align:center; font-size:.92rem; }
+  footer a { color:#fff; }
+
+  @media (max-width:760px) {
+    .hero .grid, .dos, .planes { grid-template-columns:1fr; }
+    .hero .grid { padding:32px 0 44px; gap:36px; }
+    .barras { height:130px; }
+    .senales { grid-template-columns:1fr; }
+    .quien { grid-template-columns:1fr; gap:24px; } .quien img { max-width:200px; }
+    .audios li { grid-template-columns:32px minmax(0,1fr) auto; gap:12px; }
+    .hero .btn { width:100%; }
+    .plan { padding:26px 22px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<!-- Recuerda de dónde vino la visita aunque pase por varias páginas. -->
+<script src="/origen.js"></script>
+<!-- Google Analytics 4: arranca en "denied". Ver cookies.js y CLAUDE.md, "Medición". -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.GA_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-XWB479SER1';
+</script>
+<script defer src="/cookies.js"></script>
+</head>
+<body>
+
+<!-- A la vuelta del pago (?pago=ok | pendiente | error) se ve esto en vez de la landing -->
+<section class="resultado" id="resultado" hidden><div class="in">
+  <h1 id="res-titulo"></h1>
+  <p id="res-texto"></p>
+  <p>Si necesitás una mano, escribime a <a href="mailto:guidosustento.nutri@gmail.com">guidosustento.nutri@gmail.com</a>.</p>
+  <a class="btn" id="res-boton" href="/energia/#comprar" hidden>Volver a intentar</a>
+</div></section>
+
+<main id="landing">
+<section class="hero"><div class="in">
+  <p class="marca">Guido Sustento, nutricionista · M.N. 12964</p>
+  <div class="grid">
+    <div>
+      <h1>Energizate <em>con Sustento</em></h1>
+      <p class="lead">Una audioguía para entender qué te da energía, qué te la saca y por dónde empezar a recuperarla.</p>
+      <a class="btn" href="#comprar" data-cta="hero">Quiero la audioguía</a>
+      <small>7 audios cortos + tracker de 28 días. $40.000 o USD 25, pago único.</small>
+    </div>
+    <div class="semana">
+      <p>Mi energía esta semana, del 1 al 5</p>
+      <div class="barras" role="img" aria-label="Ejemplo de una semana: lunes 2, martes 2, miércoles 3, jueves 2, viernes 3, sábado 4 y domingo 5">
+        <span style="height:40%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span class="a" style="height:80%"></span><span class="a" style="height:100%"></span>
+      </div>
+      <div class="dias" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <small>Ejemplo de lo que vas a poder ver con el tracker.</small>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>La falta de energía <em>se nota</em></h2>
+  <ul class="senales">
+    <li>Terminás de comer y te agarra sueño o pesadez.</li>
+    <li>Te cuesta cada vez más concentrarte.</li>
+    <li>Tenés menos ganas y menos paciencia.</li>
+    <li>La tapás con café o azúcar, y aguantás hasta las vacaciones.</li>
+  </ul>
+  <p class="cierre">Es más una señal que un defecto. Y es información con la que podemos trabajar.</p>
+</div></section>
+
+<section class="audios"><div class="in">
+  <h2>7 audios, <em>32 minutos</em></h2>
+  <p class="baj">El primero abre el panorama. Los otros seis recorren los pilares de la medicina del estilo de vida, y cada uno trae el caso de alguien que pasó por el Método.</p>
+  <ol>
+    <li><span class="n">1</span><div><h3>Qué es la falta de energía</h3><p>Cómo se siente en el cuerpo y en la cabeza, y de dónde puede venir.</p></div><time>3:17</time></li>
+    <li><span class="n">2</span><div><h3>Alimentación saludable</h3><p>Cómo se arma un plato completo y qué tener siempre en casa.</p></div><time>5:24</time></li>
+    <li><span class="n">3</span><div><h3>Actividad física regular</h3><p>Por qué las ganas llegan después de moverte, y qué es el mínimo viable.</p></div><time>5:07</time></li>
+    <li><span class="n">4</span><div><h3>Descanso adecuado</h3><p>Qué cambia cuando dormís poco y qué ayuda a dormir mejor.</p></div><time>5:19</time></li>
+    <li><span class="n">5</span><div><h3>Gestión del estrés</h3><p>Cómo se acumula y formas de descargarlo durante el día.</p></div><time>3:46</time></li>
+    <li><span class="n">6</span><div><h3>Vínculos saludables</h3><p>Los entornos que te sostienen y los que te tiran abajo.</p></div><time>4:18</time></li>
+    <li><span class="n">7</span><div><h3>Eliminar hábitos tóxicos</h3><p>Los parches que te dan un empujón hoy y te lo facturan mañana.</p></div><time>4:41</time></li>
+  </ol>
+</div></section>
+
+<section class="tracker"><div class="in dos">
+  <div>
+    <h2>Un tracker para <em>28 días</em></h2>
+    <p class="baj">Al final del día marcás cómo estuvo cada pilar, con un semáforo, y tu energía del 1 al 5. Con las semanas empezás a ver qué se repite en los días buenos y en los que no.</p>
+    <p class="baj" style="margin-top:14px">Es una planilla de Google: hacés tu copia, la completás desde el celular o la compu y la ves solo vos.</p>
+  </div>
+  <div class="pilares" role="img" aria-label="Ejemplo de un día en el tracker: los seis pilares con semáforo y energía 3 de 5">
+    <div>Alimentación saludable<span class="luces"><i class="v"></i></span></div>
+    <div>Actividad física<span class="luces"><i class="m"></i></span></div>
+    <div>Descanso<span class="luces"><i class="r"></i></span></div>
+    <div>Gestión del estrés<span class="luces"><i class="m"></i></span></div>
+    <div>Vínculos saludables<span class="luces"><i class="v"></i></span></div>
+    <div>Hábitos tóxicos<span class="luces"><i class="m"></i></span></div>
+    <div>Mi energía hoy<span>3 de 5</span></div>
+  </div>
+</div></section>
+
+<section><div class="in quien">
+  <img src="/img/guido-sustento-retrato.jpg" alt="Guido Sustento, nutricionista" loading="lazy">
+  <div>
+    <h2>Quién <em>te habla</em></h2>
+    <p>Soy Guido, nutricionista y creador del Método Sustento. Trabajo desde la expansión, no la restricción: sin dietas rígidas y sin foco en el peso.</p>
+    <p>En estos audios te cuento el qué: qué mirar y por qué influye en tu energía. Lo que te drena a vos no es lo mismo que al otro, así que la idea es que puedas detectar lo tuyo.</p>
+  </div>
+</div></section>
+
+<section class="comprar" id="comprar"><div class="in">
+  <h2>Empezá <em>hoy</em></h2>
+  <p class="baj">Pagás una sola vez. Apenas se confirma el pago, te llega un mail con tu enlace a los audios y el tracker.</p>
+  <div class="planes">
+    <div class="plan">
+      <h3>Desde Argentina</h3>
+      <p class="precio">$40.000</p>
+      <p class="det">Con Mercado Pago: tarjeta, débito o dinero en cuenta.</p>
+      <button class="btn" type="button" id="mp" data-cta="pago-ars">Pagar en pesos</button>
+      <p class="aviso" id="mp-aviso" role="alert" hidden></p>
+    </div>
+    <div class="plan">
+      <h3>Desde otro país</h3>
+      <p class="precio">USD 25</p>
+      <p class="det">Con PayPal, desde tu cuenta.</p>
+      <!-- No ponerle id="paypal": pisa window.paypal y el SDK no arranca. -->
+      <div id="boton-paypal"></div>
+      <p class="aviso" id="pp-aviso" role="alert" hidden></p>
+    </div>
+  </div>
+  <p class="pago-seguro">El mail llega a la casilla de tu cuenta de Mercado Pago o PayPal. Si usás otra, escribime y te lo mando ahí.</p>
+</div></section>
+
+<section><div class="in">
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <details><summary>¿Cómo escucho los audios?</summary><p>En una página privada, desde el navegador del celular o la compu. No hay que instalar nada ni crear un usuario: entrás con el enlace que te llega por mail.</p></details>
+  <details><summary>¿Hasta cuándo tengo acceso?</summary><p>No vence. Podés volver a escucharlos cuando quieras, con el mismo enlace.</p></details>
+  <details><summary>¿Necesito una cuenta de Google para el tracker?</summary><p>Sí, para hacer tu copia y completarla.</p></details>
+  <details><summary>¿Es lo mismo que el Método Sustento?</summary><p>No. La audioguía te ayuda a detectar qué está pasando con tu energía. El Método es un acompañamiento individual de 90 días, donde trabajamos cómo cambiarlo en tu rutina.</p></details>
+  <details><summary>¿Reemplaza una consulta?</summary><p>No. Es material educativo. Si la falta de energía viene apareciendo hace meses, amerita un análisis con un profesional.</p></details>
+</div></section>
+</main>
+
+<footer>© 2026 Guido Sustento · M.N. 12964 · <a href="/privacidad/">Privacidad</a></footer>
+
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function medir(nombre, datos) {
+      window.va('event', { name: nombre, data: datos });
+      gtag('event', nombre, datos);
+    }
+
+    // ---------- Vuelta del pago ----------
+    var TEXTOS = {
+      ok: ['Listo, ya es tuya', 'En unos minutos te llega un mail con el enlace a los audios y el tracker. Va a la casilla de tu cuenta de Mercado Pago o PayPal. Si no lo ves, mirá en spam o en Promociones.'],
+      pendiente: ['Tu pago está en proceso', 'Cuando Mercado Pago lo confirme, te llega un mail con el enlace a los audios. No hace falta que vuelvas a pagar.'],
+      error: ['El pago no se completó', 'Podés probar de nuevo o usar otro medio de pago.']
+    };
+    function mostrarResultado(cual) {
+      $('res-titulo').textContent = TEXTOS[cual][0];
+      $('res-texto').textContent = TEXTOS[cual][1];
+      $('res-boton').hidden = cual !== 'error';
+      $('resultado').hidden = false; $('landing').hidden = true;
+      scrollTo(0, 0);
+      medir('energia_pago', { estado: cual });
+    }
+    var pago = new URLSearchParams(location.search).get('pago');
+    if (TEXTOS[pago]) mostrarResultado(pago);
+
+    function avisar(id, texto) { $(id).textContent = texto; $(id).hidden = !texto; }
+    function post(url, datos) {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
+        .then(function (r) { return r.json(); });
+    }
+
+    // ---------- Mercado Pago ----------
+    var mp = $('mp');
+    mp.onclick = function () {
+      avisar('mp-aviso', ''); mp.disabled = true; mp.textContent = 'Abriendo Mercado Pago';
+      post('/api/crear-preferencia', { productId: 'energia' }).then(function (d) {
+        if (!d.init_point) throw new Error('sin init_point');
+        location.href = d.init_point;
+      }).catch(function () {
+        volverMP();
+        avisar('mp-aviso', 'No se pudo abrir Mercado Pago. Probá de nuevo en un rato.');
+      });
+    };
+    function volverMP() { mp.disabled = false; mp.textContent = 'Pagar en pesos'; }
+    // Al volver con "atrás" el navegador restaura la página con el botón trabado.
+    window.addEventListener('pageshow', volverMP);
+
+    // ---------- PayPal ----------
+    window.iniciarPayPal = function () {
+      if (!window.paypal || !paypal.Buttons) { window.sinPayPal(); return; }
+      paypal.Buttons({
+        fundingSource: 'paypal',
+        style: { color: 'gold', shape: 'pill', label: 'pay', height: 54 },
+        createOrder: function () {
+          avisar('pp-aviso', '');
+          medir('energia_cta', { destino: 'pago-usd' });
+          return post('/api/paypal-create-order', { productId: 'energia' }).then(function (d) {
+            if (!d.orderID) throw new Error('sin orderID');
+            return d.orderID;
+          });
+        },
+        onApprove: function (data) {
+          return post('/api/paypal-capture-order', { orderID: data.orderID, productId: 'energia' }).then(function (d) {
+            if (d.success) mostrarResultado('ok');
+            else avisar('pp-aviso', 'PayPal no confirmó el pago. Antes de volver a intentar, escribime a guidosustento.nutri@gmail.com.');
+          }, function () {
+            avisar('pp-aviso', 'Se cortó la conexión y no sé si el pago entró. No vuelvas a pagar: escribime a guidosustento.nutri@gmail.com.');
+          });
+        },
+        onError: function () { if ($('pp-aviso').hidden) avisar('pp-aviso', 'Hubo un problema con PayPal. Probá de nuevo en un rato.'); }
+      }).render('#boton-paypal');
+    };
+    window.sinPayPal = function () { avisar('pp-aviso', 'No se pudo cargar PayPal. Recargá la página o escribime a guidosustento.nutri@gmail.com.'); };
+
+    document.querySelectorAll('[data-cta]').forEach(function (el) {
+      el.addEventListener('click', function () { medir('energia_cta', { destino: el.dataset.cta }); });
+    });
+  })();
+</script>
+<script src="https://www.paypal.com/sdk/js?client-id=AR82otj-368x1Nhr51DjVMpxiTYyCRuXNbELaEvlklRk0LIqCbH82osx0fICWJZgnGhA_CPm-T86aTGl&currency=USD&locale=es_AR" onload="iniciarPayPal()" onerror="sinPayPal()"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Microsoft Clarity (z8ypc6axvc). Ver CLAUDE.md, "Medición". -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z8ypc6axvc");</script>
+</body>
+</html>
