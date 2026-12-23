@@ -4,6 +4,7 @@ import { notificarVenta, notificarCobroSinProducto, notificarBaja } from './_lib
 import { buscarAlta } from './_lib/altas.js';
 import { registrarCompra, yaCompro, yaRegistrado } from './_lib/registrar-compra.js';
 import { linkDeDescarga, HORAS_DE_VIDA } from './_lib/entrega.js';
+import { linkDeEscucha, mailDeEntrega, programarMailDelMetodo } from './_lib/energia.js';
 import { verificarFirmaMP, ESTADOS } from './_lib/verificar-firma-mp.js';
 import { productoDeReferencia } from './_lib/referencia-externa.js';
 
@@ -493,9 +494,9 @@ export default async function handler(req, res) {
 
     // Se firma recién acá, con la venta ya confirmada, para que las 24hs del
     // link empiecen a correr cuando el mail sale y no antes.
-    const link = esDescargable ? await linkDeDescarga(product) : null;
+    let link = esDescargable ? await linkDeDescarga(product) : null;
 
-    const emailContent = esDescargable
+    let emailContent = esDescargable
       ? { subject: `¡Acá está tu ${product.name}! 🌿`, html: buildEmail({ buyerName, product, link }), text: textoDescarga({ buyerName, product, link }) }
       : { subject: product.id === 'red' ? '¡Bienvenido/a a Red Sustento! 🌿' : '¡Bienvenido/a al Club Sustento! 🌿', html: buildClubEmail({ buyerName, product }), text: textoClub({ buyerName, product }) };
 
@@ -518,7 +519,7 @@ export default async function handler(req, res) {
     // Se registra ANTES de avisar y de entregar. Si el pago ya estaba en la
     // tabla, la pasarela está reenviando una notificación vieja y no hay que
     // volver a hacer nada: ni mail al comprador ni aviso a Guido.
-    const { esNueva } = await registrarCompra({
+    const { esNueva, id: compraId } = await registrarCompra({
       productId: product.id,
       productName: product.name,
       buyerEmail,
@@ -533,6 +534,25 @@ export default async function handler(req, res) {
     if (!esNueva) {
       console.log('MP reenvió un pago ya procesado, no se avisa. id:', paymentId);
       return res.status(200).json({ received: true, duplicado: true });
+    }
+
+    // La audioguía se arma recién acá porque su enlace personal es el id de la
+    // compra. Sin id (Supabase caído) no hay enlace: se avisa a Guido y se
+    // contesta 500 para que MercadoPago reintente y la entrega salga sola.
+    if (product.escucha) {
+      if (!compraId) {
+        await notificarVenta({
+          product, buyerEmail, buyerName,
+          amount: payment.transaction_amount,
+          currency: payment.currency_id,
+          paymentMethod: 'MercadoPago',
+          paymentId: String(paymentId),
+          entregaFallida: true
+        });
+        return res.status(500).json({ error: 'No se pudo registrar la compra' });
+      }
+      link = { url: linkDeEscucha(compraId), expira: false };
+      emailContent = mailDeEntrega({ buyerName, link: link.url });
     }
 
     // El mail al comprador sale primero y el aviso a Guido después, porque el
@@ -557,6 +577,10 @@ export default async function handler(req, res) {
         entregaFallida = true;
         console.error('No salió el mail al comprador. paymentId:', paymentId, err);
       }
+    }
+
+    if (product.escucha && !entregaFallida) {
+      await programarMailDelMetodo({ buyerEmail, buyerName });
     }
 
     await notificarVenta({

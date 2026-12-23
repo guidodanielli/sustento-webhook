@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tus audios · Energizate con Sustento</title>
+<!-- Página privada: la dirección lleva el enlace personal de la compra. Por eso
+     no se indexa, no manda referrer y NO lleva Clarity, Analytics ni Vercel. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3a0e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root { --verde:#1e6f1d; --oscuro:#0f3a0e; --crema:#f5eee0; --crema2:#ede3ce; --cobre:#c47b3a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { font-family:'DM Sans',sans-serif; background:var(--crema); color:#111; line-height:1.6; padding-bottom:210px; -webkit-font-smoothing:antialiased; }
+  .arriba { background:var(--oscuro); color:var(--crema); padding:44px 20px 40px; }
+  .in { max-width:640px; margin:0 auto; }
+  .marca { font-size:.9rem; opacity:.8; margin-bottom:18px; }
+  h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,8vw,2.8rem); line-height:1.1; }
+  h1 em { font-weight:400; color:#9fd49e; }
+  .arriba p.baj { margin-top:14px; opacity:.88; }
+  main { padding:28px 20px; }
+  .estado { text-align:center; padding:48px 0; color:#444; }
+  .estado a { color:var(--verde); font-weight:600; }
+  ol { list-style:none; display:grid; gap:10px; }
+  .pista { width:100%; display:flex; align-items:center; gap:14px; text-align:left; background:#fff; border:2px solid transparent; border-radius:14px; padding:14px 16px; font:inherit; color:inherit; cursor:pointer; min-height:68px; }
+  .pista:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--cobre); outline-offset:2px; }
+  .pista[aria-current="true"] { border-color:var(--verde); }
+  .num { flex:0 0 38px; height:38px; border-radius:50%; background:var(--crema2); color:var(--oscuro); font-weight:700; display:grid; place-items:center; }
+  .hecho .num { background:var(--verde); color:#fff; }
+  .tit { flex:1; font-weight:600; }
+  .tit small { display:block; font-weight:400; color:#5c5c5c; font-size:.86rem; }
+  .tracker { margin-top:28px; background:var(--crema2); border-radius:16px; padding:26px 22px; }
+  .tracker h2 { font-family:'Playfair Display',serif; font-size:1.45rem; color:var(--oscuro); margin-bottom:8px; }
+  .tracker a { display:inline-block; margin-top:16px; background:var(--verde); color:#fff; padding:13px 26px; border-radius:100px; text-decoration:none; font-weight:600; }
+  .ayuda { margin-top:26px; font-size:.93rem; color:#4c4c4c; }
+  .ayuda a { color:var(--verde); font-weight:600; }
+  .repro { position:fixed; left:0; right:0; bottom:0; background:var(--oscuro); color:var(--crema); padding:14px 20px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -6px 24px rgba(0,0,0,.18); }
+  .sonando { font-weight:600; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .repro input { width:100%; margin:10px 0 2px; accent-color:#9fd49e; height:22px; cursor:pointer; }
+  .tiempos { display:flex; justify-content:space-between; font-size:.8rem; opacity:.85; font-variant-numeric:tabular-nums; }
+  .botones { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:4px; }
+  .botones button { background:none; border:0; color:inherit; font:inherit; font-weight:600; cursor:pointer; min-width:52px; height:48px; }
+  .botones .play { width:58px; height:58px; border-radius:50%; background:var(--crema); color:var(--oscuro); display:grid; place-items:center; }
+  .play svg { width:24px; height:24px; fill:currentColor; }
+</style>
+</head>
+<body>
+<header class="arriba"><div class="in">
+  <p class="marca">Guido Sustento</p>
+  <h1>Energizate <em>con Sustento</em></h1>
+  <p class="baj" id="bajada">7 audios cortos, para escuchar en orden y a tu ritmo.</p>
+</div></header>
+
+<main class="in">
+  <p class="estado" id="estado" role="status">Abriendo tus audios.</p>
+  <div id="contenido" hidden>
+    <ol id="lista"></ol>
+    <section class="tracker">
+      <h2>Tu tracker de 28 días</h2>
+      <p>Al final de cada día, elegís la opción que más se parezca. Con las semanas vas a ver qué te da energía y qué te la saca. Al abrirlo, tocá <strong>Hacer una copia</strong>.</p>
+      <a id="tracker" target="_blank" rel="noopener">Copiar mi tracker</a>
+    </section>
+    <p class="ayuda">Esta página es tuya y no vence. Guardala en favoritos o volvé desde el mail. Si algo no te anda, escribime a <a href="mailto:guidosustento.nutri@gmail.com">guidosustento.nutri@gmail.com</a>.</p>
+  </div>
+</main>
+
+<div class="repro" id="repro" hidden><div class="in">
+  <p class="sonando" id="sonando"></p>
+  <input type="range" id="barra" min="0" max="100" value="0" step="1" aria-label="Avance del audio">
+  <div class="tiempos"><span id="va">0:00</span><span id="total">0:00</span></div>
+  <div class="botones">
+    <button type="button" id="atras" aria-label="Volver 15 segundos">−15 s</button>
+    <button type="button" class="play" id="play" aria-label="Reproducir"></button>
+    <button type="button" id="vel" aria-label="Velocidad: normal">1×</button>
+  </div>
+</div></div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var audio = $('audio'), pistas = [], actual = -1, desde = 0, reintento = false;
+  var CLAVE = 'energia_avance';
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>';
+  var PAUSA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+
+  // Dónde quedó cada audio. Vive en este dispositivo, no se manda a ningún lado.
+  var avance = { ultimo: 0, seg: {}, hechos: {} };
+  try { avance = Object.assign(avance, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (e) {}
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(avance)); } catch (e) {} }
+
+  function mmss(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function duracion() { return isFinite(audio.duration) && audio.duration ? audio.duration : pistas[actual].segundos; }
+
+  function pedir() {
+    return fetch('/api/energia?t=' + encodeURIComponent(t)).then(function (r) {
+      if (!r.ok) { var e = new Error('estado ' + r.status); e.estado = r.status; throw e; }
+      return r.json();
+    });
+  }
+
+  function dibujar() {
+    $('lista').innerHTML = '';
+    pistas.forEach(function (p, i) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      var hecho = !!avance.hechos[i];
+      b.type = 'button';
+      b.className = 'pista' + (hecho ? ' hecho' : '');
+      if (i === actual) b.setAttribute('aria-current', 'true');
+      b.innerHTML = '<span class="num"></span><span class="tit"><span class="n"></span><small></small></span>';
+      b.querySelector('.num').textContent = hecho ? '✓' : i + 1;
+      b.querySelector('.n').textContent = p.titulo;
+      b.querySelector('small').textContent = mmss(p.segundos) + (hecho ? ' · escuchado' : '');
+      b.onclick = function () { if (i === actual && audio.src) alternar(); else elegir(i, true); };
+      li.appendChild(b); $('lista').appendChild(li);
+    });
+  }
+
+  function pintarTiempo() {
+    if (actual < 0) return;
+    var s = audio.src && audio.readyState ? audio.currentTime : desde;
+    $('barra').max = Math.floor(duracion());
+    $('barra').value = Math.floor(s);
+    $('barra').setAttribute('aria-valuetext', mmss(s) + ' de ' + mmss(duracion()));
+    $('va').textContent = mmss(s);
+    $('total').textContent = mmss(duracion());
+  }
+
+  function elegir(i, sonar) {
+    actual = i; reintento = false;
+    desde = avance.hechos[i] ? 0 : (avance.seg[i] || 0);
+    avance.ultimo = i; guardar();
+    audio.src = pistas[i].url;
+    $('sonando').textContent = (i + 1) + '. ' + pistas[i].titulo;
+    $('repro').hidden = false;
+    dibujar(); pintarTiempo();
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: pistas[i].titulo, artist: 'Guido Sustento', album: 'Energizate con Sustento',
+        artwork: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
+      });
+    }
+    if (sonar) sonarYa();
+  }
+  function sonarYa() { var p = audio.play(); if (p) p.catch(function () {}); }
+  function alternar() { if (audio.paused) sonarYa(); else audio.pause(); }
+  function boton() {
+    $('play').innerHTML = audio.paused ? PLAY : PAUSA;
+    $('play').setAttribute('aria-label', audio.paused ? 'Reproducir' : 'Pausar');
+  }
+
+  audio.addEventListener('loadedmetadata', function () {
+    if (desde && desde < audio.duration - 3) audio.currentTime = desde;
+    audio.playbackRate = VELOCIDADES[v];
+    pintarTiempo();
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.currentTime) return;
+    desde = audio.currentTime; avance.seg[actual] = Math.floor(desde); guardar(); pintarTiempo();
+  });
+  audio.addEventListener('play', boton);
+  audio.addEventListener('pause', boton);
+  audio.addEventListener('ended', function () {
+    avance.hechos[actual] = 1; avance.seg[actual] = 0; guardar();
+    if (actual < pistas.length - 1) elegir(actual + 1, true); else { desde = 0; dibujar(); boton(); }
+  });
+  // Los links de los audios duran unas horas. Si la página quedó abierta de
+  // ayer, se piden de nuevo y sigue desde donde estaba.
+  audio.addEventListener('error', function () {
+    if (!audio.src || actual < 0) return;
+    if (reintento) { $('sonando').textContent = 'No se pudo cargar el audio. Revisá la conexión y tocá de nuevo.'; audio.removeAttribute('src'); boton(); return; }
+    reintento = true;
+    pedir().then(function (d) { pistas = d.audios; audio.src = pistas[actual].url; sonarYa(); })
+      .catch(function () { audio.dispatchEvent(new Event('error')); });
+  });
+
+  $('play').onclick = function () { if (audio.getAttribute('src')) alternar(); else elegir(actual, true); };
+  $('atras').onclick = function () { audio.currentTime = Math.max(0, audio.currentTime - 15); };
+  $('barra').oninput = function () { desde = +this.value; if (audio.readyState) audio.currentTime = desde; pintarTiempo(); };
+  var VELOCIDADES = [1, 1.25, 1.5], v = 0;
+  $('vel').onclick = function () {
+    v = (v + 1) % VELOCIDADES.length; audio.playbackRate = VELOCIDADES[v];
+    this.textContent = String(VELOCIDADES[v]).replace('.', ',') + '×';
+    this.setAttribute('aria-label', 'Velocidad: ' + (v ? this.textContent : 'normal'));
+  };
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('play', sonarYa);
+      navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
+      navigator.mediaSession.setActionHandler('seekbackward', $('atras').onclick);
+      navigator.mediaSession.setActionHandler('nexttrack', function () { if (actual < pistas.length - 1) elegir(actual + 1, true); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { if (actual > 0) elegir(actual - 1, true); });
+    } catch (e) {}
+  }
+
+  pedir().then(function (d) {
+    pistas = d.audios;
+    if (d.nombre) $('bajada').textContent = 'Buenas ' + d.nombre + '!! Son 7 audios cortos, para escuchar en orden y a tu ritmo.';
+    $('tracker').href = d.tracker;
+    $('estado').hidden = true; $('contenido').hidden = false;
+    boton(); elegir(Math.min(avance.ultimo || 0, pistas.length - 1), false);
+  }).catch(function (e) {
+    $('estado').innerHTML = e.estado === 404
+      ? 'Este enlace no funciona. Abrilo de nuevo desde el mail de tu compra y, si sigue igual, escribime a <a href="mailto:guidosustento.nutri@gmail.com">guidosustento.nutri@gmail.com</a>.'
+      : 'No pudimos abrir los audios en este momento. Probá de nuevo en unos minutos o escribime a <a href="mailto:guidosustento.nutri@gmail.com">guidosustento.nutri@gmail.com</a>.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -22,6 +22,19 @@ export const PRODUCTS = {
     // depende `entrega.js` cuando Blob no responde.
     driveUrl: 'https://drive.google.com/file/d/1i5kirECHgf4Cy-BMz5rhtIorT3pfwzuV/view?usp=sharing',
   },
+  energia: {
+    id: 'energia',
+    name: 'Energizate con Sustento',
+    description: 'Audioguía de 7 audios y tracker de 28 días para entender qué te da y qué te saca energía',
+    ars: 40000,
+    usd: 25,
+    // No se descarga: se escucha en una página privada, con un enlace personal
+    // por compra que no vence (ver `energia.js`).
+    escucha: true,
+    // A dónde vuelve la persona después de pagar en MercadoPago. Sin esto
+    // vuelve a la home.
+    pagina: 'https://www.haceloconsustento.com/energia/',
+  },
   club: {
     id: 'club',
     name: 'Club Sustento — Suscripción mensual',

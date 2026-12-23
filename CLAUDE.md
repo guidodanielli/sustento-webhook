@@ -86,9 +86,19 @@ Landing Page/
 | ID | Nombre | ARS | USD | Cómo se cobra |
 |---|---|---|---|---|
 | `recetario` | Recetario Digital Sustento | $40.000 | $40 | Pago único por MercadoPago o PayPal, entrega automática con **link firmado que vence a las 24hs** (Vercel Blob) |
+| `energia` | Energizate con Sustento (audioguía) | $40.000 | $25 | Pago único por MercadoPago o PayPal, entrega automática con **enlace personal que no vence** (ver abajo) |
 | `club` | Club Sustento | $15.000/mes | $10/mes | **Suscripción, con links propios fuera de `products.js`** |
 
 Para agregar o modificar un **producto de pago único**: editar `api/products.js`. El webhook, PayPal y la landing lo leen desde ahí.
+
+### Energizate con Sustento: `/energia/` (armado el 23/12/2026)
+
+- **Landing propia** en `energia/index.html`, sin menú a otros productos, con los dos cobros. A la vuelta del pago (`?pago=ok|pendiente|error`) muestra el resultado ahí mismo (`pagina` en `products.js`).
+- **Página de escucha** en `energia/escuchar/?t=<id>`. El `t` es el uuid de la fila en `purchases`. No lleva Clarity, GA ni Vercel a propósito: la dirección es el acceso. Para cortar un enlace, cambiar el `status` de esa fila.
+- **`/api/energia`** valida la compra y devuelve los 7 audios con links firmados de 6 h (Blob, en la raíz del store `recetario`: `audioguia-1.mp3` a `-7.mp3`). Es la función **12 de 12**: no entra otra.
+- **`api/_lib/energia.js`**: audios, tracker y los dos mails (entrega, y el del Método a los 7 días, que se programa en Resend al comprar).
+- Si Supabase no registra la compra no hay enlace: el webhook contesta 500 para que MP reintente y Guido recibe "Venta sin entregar".
+- `paypal-capture-order.js` entrega el producto con el que se creó la orden, no el que manda el navegador.
 
 **El Club es la excepción y conviene tenerlo claro.** Desde el 06/08/2026 no se cobra por `products.js` ni por `crear-preferencia.js`: esa ruta generaba un pago de un mes suelto, sin renovación ni acceso automático. Ahora la sección `#club` de la landing y el mail de bienvenida del Club linkean directo a dos suscripciones mensuales reales:
 

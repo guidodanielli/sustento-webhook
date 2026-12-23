@@ -4,7 +4,9 @@
  * Lo usan los tres caminos de cobro: el webhook de MercadoPago (pagos únicos y
  * suscripciones del Club), la captura de PayPal y el webhook de Whop.
  *
- * Devuelve { ok, esNueva }. `esNueva` es false cuando ese payment_id ya estaba
+ * Devuelve { ok, esNueva, id }. `id` es el uuid de la fila nueva (null si era
+ * duplicado o si Supabase falló): es el enlace personal de la audioguía.
+ * `esNueva` es false cuando ese payment_id ya estaba
  * registrado, o sea cuando la pasarela reenvía la notificación de un pago que ya
  * procesamos. MercadoPago lo hace: el 24/08/2026 reenvió la notificación de un
  * pago del 06/08 y Guido recibió un aviso de venta por algo de 18 días antes.
@@ -62,7 +64,7 @@ export async function registrarCompra({
       // 409 es choque de unicidad: el pago ya estaba. No es un fallo, es un
       // duplicado, y hay que tratarlo como tal aunque el on_conflict falle.
       const duplicado = response.status === 409 || detalle.includes('23505');
-      return { ok: false, esNueva: !duplicado };
+      return { ok: false, esNueva: !duplicado, id: null };
     }
 
     // Array con la fila insertada si es un pago nuevo; vacío si era duplicado.
@@ -71,10 +73,10 @@ export async function registrarCompra({
     if (!esNueva) {
       console.log('Pago duplicado ignorado, payment_id:', paymentId);
     }
-    return { ok: true, esNueva };
+    return { ok: true, esNueva, id: esNueva ? filas[0].id : null };
   } catch (err) {
     console.error('Supabase log error:', err);
-    return { ok: false, esNueva: true };
+    return { ok: false, esNueva: true, id: null };
   }
 }
 
