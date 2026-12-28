@@ -241,7 +241,12 @@
       $('nombre').focus({ preventScroll: true });
     }
   });
-  sel.cargar();
+  // La home manda ?turno=<inicio> cuando la persona ya tocó un horario: si sigue
+  // libre se abre el formulario; si no, elige otro.
+  sel.cargar().then(function () {
+    var pedido = new URLSearchParams(location.search).get('turno');
+    if (pedido && !turno) sel.elegir(pedido);
+  });
 
   $('cambiarTurno').addEventListener('click', function () {
     sel.aviso('');

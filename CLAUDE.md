@@ -80,7 +80,7 @@ Landing Page/
 > - La sección es `#comunidad` (queda un `<span id="club">` vacío para los links viejos). Sin precios ni fecha del próximo seminario: es evergreen.
 > - **Todo link a la comunidad pasa por `/comunidad/`**, una página puente que registra la visita (Vercel, Clarity, evento `comunidad_entrada` en GA si hay consentimiento) y a los 1,5 s redirige al grupo. Si cambia el link del grupo, se cambia ahí, en la constante `GRUPO` y en el botón.
 > - El quiz sigue usando el `source` `quiz-club` (para no partir la serie histórica), pero el resultado y el mail de bienvenida llevan a la comunidad.
-> - `/suscribirme/?plan=club` redirige a `/#comunidad`; `api/suscripcion.js` ya no acepta `club`. En la agenda, el origen "Club Sustento" pasó a "Comunidad Sustento" (front y `ORIGENES` de `api/_lib/agenda/reservas.js`).
+> - `/suscribirme/?plan=club` redirige a `/metodo/#comunidad`; `api/suscripcion.js` ya no acepta `club`. En la agenda, el origen "Club Sustento" pasó a "Comunidad Sustento" (front y `ORIGENES` de `api/_lib/agenda/reservas.js`).
 > - Lo de abajo sobre el cobro del Club queda como registro. El webhook de Whop y el de MercadoPago siguen igual porque la Red los usa.
 
 | ID | Nombre | ARS | USD | Cómo se cobra |
