@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Energizate con Sustento: audioguía para recuperar tu energía | Guido Sustento</title>
+<title>Energizate con Sustento: audioguía para recuperar tu energía</title>
 <meta name="description" content="7 audios cortos y un tracker de 28 días para entender qué te da energía y qué te la saca. Con Guido Sustento, nutricionista (M.N. 12964).">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://haceloconsustento.com/energia/">
@@ -105,7 +105,7 @@
   details p { margin-top:10px; color:#4c4c4c; }
 
   .resultado { min-height:78vh; display:grid; align-content:center; background:var(--oscuro); color:var(--crema); }
-  .resultado h1 { font-size:clamp(2.2rem,6vw,3.6rem); margin-bottom:18px; }
+  .resultado h2 { color:inherit; font-size:clamp(2.2rem,6vw,3.6rem); margin-bottom:18px; }
   .resultado p { max-width:560px; font-size:1.1rem; margin-bottom:14px; }
   .resultado a:not(.btn) { color:var(--luz); }
   .resultado .btn { background:var(--crema); color:var(--oscuro); margin-top:10px; }
@@ -136,12 +136,29 @@
   window.GA_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-XWB479SER1';
 </script>
 <script defer src="/cookies.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "@id": "https://haceloconsustento.com/energia/#audioguia",
+ "name": "Energizate con Sustento",
+ "description": "7 audios cortos y un tracker de 28 días para entender qué te da energía y qué te la saca.",
+ "url": "https://haceloconsustento.com/energia/",
+ "inLanguage": "es-AR",
+ "author": {
+  "@type": "Person",
+  "@id": "https://haceloconsustento.com/#guido",
+  "name": "Guido Sustento",
+  "url": "https://haceloconsustento.com/"
+ }
+}
+</script>
 </head>
 <body>
 
 <!-- A la vuelta del pago (?pago=ok | pendiente | error) se ve esto en vez de la landing -->
 <section class="resultado" id="resultado" hidden><div class="in">
-  <h1 id="res-titulo"></h1>
+  <h2 id="res-titulo"></h2>
   <p id="res-texto"></p>
   <p>Si necesitás una mano, escribime a <a href="mailto:guidosustento.nutri@gmail.com">guidosustento.nutri@gmail.com</a>.</p>
   <a class="btn" id="res-boton" href="/energia/#comprar" hidden>Volver a intentar</a>
