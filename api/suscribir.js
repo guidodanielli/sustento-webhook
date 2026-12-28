@@ -180,7 +180,7 @@ const VARIANTES = {
       'Son más de 60 recetas con plantas pensadas para el día a día real, no para el domingo con tiempo de sobra. Ingredientes que se consiguen y que se repiten entre recetas, para que cocinar no sea una expedición.',
       'Es un PDF: lo descargás una vez y es tuyo para siempre.'
     ],
-    ctas: [{ texto: 'Ver el Recetario', url: `${SITIO}/#tienda` }],
+    ctas: [{ texto: 'Ver el Recetario', url: `${SITIO}/metodo/#tienda` }],
     cierre: [RESPONDEME]
   },
   red: {
@@ -214,7 +214,7 @@ const VARIANTES = {
       `No te voy a llenar la casilla de mails. La mayor parte de lo que hago del día a día vive en Instagram, así que si querés seguirme por ahí te espero como <a href="https://www.instagram.com/guido.sustento/" style="color: #1e6f1d; font-weight: bold;">@guido.sustento</a>.`,
       'Y si querés un primer paso concreto, tengo el Recetario: más de 60 recetas con plantas para el día a día.'
     ],
-    ctas: [{ texto: 'Ver el Recetario', url: `${SITIO}/#tienda` }],
+    ctas: [{ texto: 'Ver el Recetario', url: `${SITIO}/metodo/#tienda` }],
     cierre: [RESPONDEME]
   }
 };

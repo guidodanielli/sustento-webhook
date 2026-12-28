@@ -114,7 +114,7 @@
 
   // ---------- Selector de horarios ----------
   var horariosEnviado = false;
-  // opciones: { root, alElegir(turno) }. Devuelve { cargar(), aviso(texto) }.
+  // opciones: { root, alElegir(turno) }. Devuelve { cargar(), aviso(texto), elegir(inicio) }.
   function selector(opciones) {
     var root = opciones.root;
     var turnos = [];
@@ -226,7 +226,14 @@
       }).catch(function () { errorGenerico(); });
     }
 
-    return { cargar: cargar, aviso: mostrarAviso };
+    // Elige un turno por su inicio, sin que la persona lo toque acá (?turno=).
+    function elegir(inicio) {
+      var t = turnos.filter(function (x) { return x.inicio === inicio; })[0];
+      if (t) { track('agenda_turno', { desde: 'link' }); opciones.alElegir(t); }
+      else if (turnos.length) mostrarAviso('Ese horario se acaba de ocupar. Elegí otro.');
+    }
+
+    return { cargar: cargar, aviso: mostrarAviso, elegir: elegir };
   }
 
   window.Agenda = {

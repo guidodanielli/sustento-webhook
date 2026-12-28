@@ -146,7 +146,7 @@
   // El Club dejó de cobrarse (16/11/2026) y pasó a ser la Comunidad Sustento,
   // que es abierta: quien llegue con ?plan=club va a la sección de la home.
   if (new URLSearchParams(location.search).get('plan') === 'club') {
-    location.replace('/#comunidad');
+    location.replace('/metodo/#comunidad');
     return;
   }
 

@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/productos/(.*)",
-      "destination": "/#tienda",
+      "destination": "/metodo/#tienda",
       "permanent": true
     }
   ],
