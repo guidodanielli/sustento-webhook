@@ -40,7 +40,11 @@
 
   .hero { background:var(--oscuro); color:var(--crema); padding-top:28px; padding-bottom:0; }
   .marca { font-weight:600; font-size:.95rem; opacity:.85; }
-  .hero .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:44px 0 56px; }
+  /* En el celular el mockup va justo debajo del título; en la compu, al lado. */
+  .hero .grid { display:grid; grid-template-columns:1fr 1.05fr; grid-template-areas:"titulo mockup" "texto mockup"; grid-template-rows:1fr 1.5fr; column-gap:48px; align-items:center; padding:36px 0 56px; }
+  .hero h1 { grid-area:titulo; align-self:end; }
+  .hero .texto { grid-area:texto; align-self:start; }
+  .mockup { grid-area:mockup; width:100%; height:auto; }
   h1 { font-size:clamp(2.6rem,7vw,4.6rem); }
   h1 em { color:var(--luz); display:block; }
   .hero .lead { font-size:1.16rem; margin:20px 0 28px; max-width:520px; color:rgba(245,238,224,.9); }
@@ -48,13 +52,13 @@
   .hero .btn:hover { background:#fff; }
   .hero small { display:block; margin-top:14px; font-size:.92rem; color:rgba(245,238,224,.8); }
   /* La energía de una semana, del 1 al 5, como en el tracker */
-  .semana { background:var(--crema); color:#111; border-radius:20px; padding:24px 24px 20px; }
+  .semana { margin-top:28px; background:#fff; color:#111; border-radius:20px; padding:24px 24px 20px; }
   .semana p { font-weight:600; color:var(--oscuro); }
   .barras { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:190px; margin:18px 0 8px; }
   .barras span { border-radius:7px 7px 3px 3px; background:var(--cobre); }
   .barras .m { background:#d9b85a; } .barras .a { background:var(--claro); }
   .dias { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; text-align:center; font-size:.85rem; color:#555; }
-  .semana small { color:#555; margin-top:14px; font-size:.85rem; }
+  .semana small { display:block; color:#555; margin-top:14px; font-size:.85rem; }
 
   .senales { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:0 40px; margin-top:30px; }
   .senales li { padding:18px 0; border-top:1px solid #d3c6a9; font-size:1.05rem; }
@@ -110,8 +114,9 @@
   footer a { color:#fff; }
 
   @media (max-width:760px) {
-    .hero .grid, .dos, .planes { grid-template-columns:1fr; }
-    .hero .grid { padding:32px 0 44px; gap:36px; }
+    .dos, .planes { grid-template-columns:1fr; }
+    .hero .grid { grid-template-columns:1fr; grid-template-areas:"titulo" "mockup" "texto"; grid-template-rows:auto; padding:26px 0 44px; }
+    .mockup { max-width:420px; margin:18px auto 0; }
     .barras { height:130px; }
     .senales { grid-template-columns:1fr; }
     .quien { grid-template-columns:1fr; gap:24px; } .quien img { max-width:200px; }
@@ -146,19 +151,12 @@
 <section class="hero"><div class="in">
   <p class="marca">Guido Sustento, nutricionista · M.N. 12964</p>
   <div class="grid">
-    <div>
-      <h1>Energizate <em>con Sustento</em></h1>
+    <h1>Energizate <em>con Sustento</em></h1>
+    <img class="mockup" src="/img/energia-mockup.webp" width="1350" height="1260" fetchpriority="high" alt="La audioguía en el celular, con auriculares: suena el audio 2, Alimentación saludable. A los costados, los audios 4, Descanso adecuado, y 5, Gestión del estrés.">
+    <div class="texto">
       <p class="lead">Una audioguía para entender qué te da energía, qué te la saca y por dónde empezar a recuperarla.</p>
       <a class="btn" href="#comprar" data-cta="hero">Quiero la audioguía</a>
       <small>7 audios cortos + tracker de 28 días. $40.000 o USD 25, pago único.</small>
-    </div>
-    <div class="semana">
-      <p>Mi energía esta semana, del 1 al 5</p>
-      <div class="barras" role="img" aria-label="Ejemplo de una semana: lunes 2, martes 2, miércoles 3, jueves 2, viernes 3, sábado 4 y domingo 5">
-        <span style="height:40%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span class="a" style="height:80%"></span><span class="a" style="height:100%"></span>
-      </div>
-      <div class="dias" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-      <small>Ejemplo de lo que vas a poder ver con el tracker.</small>
     </div>
   </div>
 </div></section>
@@ -193,6 +191,14 @@
     <h2>Un tracker para <em>28 días</em></h2>
     <p class="baj">Al final del día marcás cómo estuvo cada pilar, con un semáforo, y tu energía del 1 al 5. Con las semanas empezás a ver qué se repite en los días buenos y en los que no.</p>
     <p class="baj" style="margin-top:14px">Es una planilla de Google: hacés tu copia, la completás desde el celular o la compu y la ves solo vos.</p>
+    <div class="semana">
+      <p>Mi energía esta semana, del 1 al 5</p>
+      <div class="barras" role="img" aria-label="Ejemplo de una semana: lunes 2, martes 2, miércoles 3, jueves 2, viernes 3, sábado 4 y domingo 5">
+        <span style="height:40%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span style="height:40%"></span><span class="m" style="height:60%"></span><span class="a" style="height:80%"></span><span class="a" style="height:100%"></span>
+      </div>
+      <div class="dias" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <small>Ejemplo de lo que vas a poder ver con el tracker.</small>
+    </div>
   </div>
   <div class="pilares" role="img" aria-label="Ejemplo de un día en el tracker: los seis pilares con semáforo y energía 3 de 5">
     <div>Alimentación saludable<span class="luces"><i class="v"></i></span></div>
